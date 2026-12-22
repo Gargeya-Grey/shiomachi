@@ -1,74 +1,86 @@
-# Stipple
+# Shiomachi
 
-<img src=".claude-plugin/icon.png" alt="The Stipple icon: three vermilion torii and a zigzag of steps climbing to a star, built from text characters" width="160">
+"Waiting for the tide." A theme mod for Claude Code in the Claude desktop app, with a dark and a light mode.
 
-A theme mod for Claude Code and the Claude desktop app.
+**Dark mode**
 
-- A paper-and-ink palette for light and dark mode. Dark mode uses a deep green-black ground, soft light text and a dark emerald, so long reading stays easy.
-- A living backdrop drawn from characters. Cedars stand in the margins. In the right margin three flights of steps zigzag up through three vermilion torii, each smaller and farther than the last, to a point of light.
-- A small figure, 人, climbs the steps one at a time. It rests at each gate, and each gate gives it more light. The first flight is worn stone, the second carries a dim light, and the third is lit gold.
-- Leaves fall, fireflies drift, and wind moves through the needles.
-- The pointer carries a small lantern that shows hidden glyphs. On the stairs it lights the step under it and the next few steps ahead. A click sends a ripple through the forest. The gate glows when the pointer is near it.
-- The motion stays in the margins, away from the text of the conversation.
+![Dark mode: an indigo sea at night. Vermilion gates climb a river into a huge moon with a hare in it, and two koi circle in the sky](docs/dark.jpg)
+
+**Light mode**
+
+![Light mode: the same sea at dawn. The gates climb into a red sun with a three-legged crow in it](docs/light.jpg)
+
+The pictures show the scene alone. In the app, your conversation sits over the calm middle.
+
+The sea climbs to the moon. A river rises out of the water, passes through a line of vermilion gates, and goes into a disc too large for the sky.
+
+- **By day** it is dawn. The disc is the sun, with the three-legged crow in it. The water under the gate holds the night and its moon.
+- **By night** it is deep indigo. The disc is the moon in tonight's real phase, with the hare that pounds rice. The water holds a dawn.
+- Two koi circle in the sky as if it were a pond. A snow-capped mountain and a five-storey pagoda stand under them, a boat crosses the horizon, and seven geese fly for the disc.
+- Paper lanterns float on the sea.
+- Each season has its own snow, petals, fireflies or maple leaves (northern hemisphere).
+- Each message you send hangs under a small gate beam.
+- There is a quiet set of sounds, surf and a temple bell, for when the app's sounds are on.
+
+The scene holds still: nothing moves, and nothing follows the pointer. It is drawn in vectors, so it is as sharp as the screen it is on. The middle of the window stays calm, so that words are easy to read.
+
+## Composition
+
+The scene is built on the golden section. The sea takes 38.2% of the height. The great gate is 0.618 of the disc's breadth. Up the river every gate, gap and bend is 0.618 of the one before, which makes the path a golden spiral seen from the side.
 
 ## Install
-
-At the prompt of a terminal session:
-
-```
-/plugin install stipple --marketplace Gargeya-Grey/stipple
-```
-
-Answer `y` to add the marketplace, then pick a scope (user scope is first).
 
 From a shell:
 
 ```
-claude plugin install stipple --marketplace Gargeya-Grey/stipple
+claude plugin install shiomachi --marketplace Gargeya-Grey/stipple
 ```
 
-In the desktop app, where `/plugin` does not run: click + next to the prompt box, then Plugins, Add marketplace with `Gargeya-Grey/stipple`, then Add plugin.
+At the prompt of a terminal session:
 
-A mod installed from a terminal at the user scope also loads in the desktop app's Code tab.
+```
+/plugin install shiomachi --marketplace Gargeya-Grey/stipple
+```
+
+Answer `y` to add the marketplace, then pick a scope (user scope is first).
+
+In the desktop app: click + next to the prompt box, then Plugins, Add marketplace with `Gargeya-Grey/stipple`, then Add plugin.
+
+Then open a new session in the desktop app's Code tab. The theme follows the app's light or dark mode. A terminal does not draw it.
+
+If you have another theme mod, turn it off first.
 
 ## Update
 
-Run both commands from a shell. The first fetches the new version, and the second installs it:
-
 ```
-claude plugin marketplace update stipple
-claude plugin update stipple@stipple
+claude plugin marketplace update shiomachi
+claude plugin update shiomachi@shiomachi
 ```
 
-Then restart the app or the terminal session.
+Then restart the app.
+
+## Remove
+
+```
+claude plugin uninstall shiomachi@shiomachi
+```
 
 ## Files
 
-- `hooks/register.tsx` sets the colors and the backdrop at session start.
-- `hooks/field.ts` is the shader that animates the backdrop.
-- `hooks/still.ts` is the still picture shown where a shader cannot run. It is generated.
-- `tools/art.mjs` holds the glyph font, the torii drawing and the climb: the flights and gates that `build.mjs` and `icon.mjs` both draw. `hooks/field.ts` draws the same climb with the same numbers, so change both together.
-- `tools/build.mjs` generates the glyph tables and the tree table in `field.ts`, and all of `still.ts`.
-- `tools/icon.mjs` draws the icon, the three-gate climb built from glyphs, as `tools/icon.svg`. `.claude-plugin/icon.png` is that SVG rendered at 1024 x 1024.
+- `hooks/register.tsx` sets the theme and hands the app its pictures.
+- `hooks/palette.ts` holds the colors, and `hooks/sound.ts` the sounds.
+- `hooks/almanac.ts` works out the moon's phase and the season.
+- `hooks/scene.ts` fills the pictures in for a season and a moon.
+- `hooks/pictures.ts` holds the pictures. It is generated: run `node tools/scene.mjs`.
+- `tools/` draws the scene: `scene.mjs` the whole, `gate.mjs` the gate, `sea.mjs` the water, `pen.mjs` the drawing tools.
 
-## Change it
+A window gets three pictures, one on the other: the land, the water's face, and all that stands before it. The app leaves a picture blank past 131,072 characters, and one picture had no room for all the detail. A phone gets one picture with fewer lines on the water.
 
-Edit `tools/build.mjs`, then run:
+After a change, run `claude plugin validate .` and `claude plugin test .`. Then run `node tools/look.mjs <folder>`: it draws the scene as the app does, by night and by day, at the size of a real window. Judge it there.
 
-```
-node tools/build.mjs
-claude plugin validate .
-```
+## Stipple
 
-To redraw the icon, run `node tools/icon.mjs`, then render `tools/icon.svg` to `.claude-plugin/icon.png` at 1024 x 1024. For example, with headless Edge or Chrome:
-
-```
-msedge --headless=new --force-device-scale-factor=1 --window-size=1024,1024 --screenshot=.claude-plugin/icon.png tools/icon.svg
-```
-
-## Known limits
-
-- Where the app does not report the composer's position, the layout assumes a sidebar of about 12% of the window width or less. With a wider sidebar, the left cedars sit under it.
+This repository held an earlier theme, Stipple. Its last version is at commit [`56ff269`](https://github.com/Gargeya-Grey/stipple/tree/56ff269).
 
 ## License
 

@@ -1,5 +1,5 @@
 {
-  "name": "stipple",
+  "name": "shiomachi",
   "owner": { "name": "Gargeya-Grey" },
-  "plugins": [{ "name": "stipple", "source": "./" }]
+  "plugins": [{ "name": "shiomachi", "source": "./" }]
 }

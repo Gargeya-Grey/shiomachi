@@ -1,6 +1,6 @@
 {
-  "name": "stipple",
-  "version": "0.2.2",
-  "license": "MIT",
-  "description": "Paper-and-ink theme with a living glyph forest and a three-gate climb that answers the pointer."
+  "name": "shiomachi",
+  "version": "1.0.0",
+  "description": "The sea climbs to the moon through vermilion gates: a still, detailed Japanese scene, dawn in light mode and indigo night in dark mode.",
+  "license": "MIT"
 }
