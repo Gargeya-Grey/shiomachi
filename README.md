@@ -33,18 +33,18 @@ The scene is built on the golden section. The sea takes 38.2% of the height. The
 From a shell:
 
 ```
-claude plugin install shiomachi --marketplace Gargeya-Grey/stipple
+claude plugin install shiomachi --marketplace Gargeya-Grey/shiomachi
 ```
 
 At the prompt of a terminal session:
 
 ```
-/plugin install shiomachi --marketplace Gargeya-Grey/stipple
+/plugin install shiomachi --marketplace Gargeya-Grey/shiomachi
 ```
 
 Answer `y` to add the marketplace, then pick a scope (user scope is first).
 
-In the desktop app: click + next to the prompt box, then Plugins, Add marketplace with `Gargeya-Grey/stipple`, then Add plugin.
+In the desktop app: click + next to the prompt box, then Plugins, Add marketplace with `Gargeya-Grey/shiomachi`, then Add plugin.
 
 Then open a new session in the desktop app's Code tab. The theme follows the app's light or dark mode. A terminal does not draw it.
 
@@ -80,7 +80,7 @@ After a change, run `claude plugin validate .` and `claude plugin test .`. Then 
 
 ## Stipple
 
-This repository held an earlier theme, Stipple. Its last version is at commit [`56ff269`](https://github.com/Gargeya-Grey/stipple/tree/56ff269).
+This repository held an earlier theme, Stipple. Its last version is at commit [`56ff269`](https://github.com/Gargeya-Grey/shiomachi/tree/56ff269).
 
 ## License
 
